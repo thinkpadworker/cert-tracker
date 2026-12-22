@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- GitHub Pages cannot send security headers, so the policy goes in a meta tag, first in <head>.
+       Only this site's own files may run or load; no inline scripts or styles. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CertTrack</title>
+  <meta name="description" content="Track certification progress, study with flashcards, and follow free courses.">
+  <meta name="theme-color" content="#111827">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top"><h1>Cert<span>Track</span></h1><div id="account" hidden><span id="who"></span><button id="signout" class="link">Sign out</button></div></header>
+  <p id="demo-banner" class="demo" hidden>Demo mode with sample progress. <a href="./">Use your own</a></p>
+  <section id="auth" hidden></section>
+  <main hidden>
+    <section id="tab-certs">
+      <div id="summary" class="summary"></div>
+      <div id="filters">
+        <input type="search" data-f="q" placeholder="Search certs" aria-label="Search certs">
+        <details>
+          <summary>Filters and sort</summary>
+          <div class="filtergrid">
+            <label>Vendor<select id="f-vendor" data-f="vendor"><option value="">All</option></select></label>
+            <label>Study time<select data-f="hours"><option value="">Any</option><option value="30">Up to 30h</option><option value="60">Up to 60h</option><option value="100">Up to 100h</option></select></label>
+            <label>Price<select data-f="price"><option value="">Any</option><option value="0">Free only</option><option value="100">Up to $100</option><option value="200">Up to $200</option><option value="350">Up to $350</option></select></label>
+            <label>Difficulty<select data-f="diff"><option value="">Any</option><option value="1">★ only</option><option value="2">★★ or easier</option><option value="3">★★★ or easier</option><option value="4">★★★★ or easier</option></select></label>
+            <label>Sort by<select data-f="sort"><option value="price" selected>Price: low to high</option><option value="price-desc">Price: high to low</option><option value="diff">Easiest first</option><option value="hours">Shortest study</option><option value="ready">Closest to ready</option></select></label>
+            <label class="check"><input type="checkbox" data-f="goal"> My goals only</label>
+            <label class="check"><input type="checkbox" id="student"> I'm a student (show student deals)</label>
+          </div>
+        </details>
+        <p class="count">Showing <span id="count"></span> · prices checked Dec 2026</p>
+      </div>
+      <div id="cert-list" class="grid"></div>
+    </section>
+    <section id="tab-cards" hidden><div id="cards"></div></section>
+    <section id="tab-study" hidden><div id="study"></div></section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <nav aria-label="Main" hidden>
+    <button data-tab="certs">Certs</button>
+    <button data-tab="cards">Cards</button>
+    <button data-tab="study">Study</button>
+  </nav>
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
