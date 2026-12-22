@@ -22,7 +22,7 @@ test('password rules follow NIST length guidance, not symbol rules', () => {
   assert.ok(Auth.passwordProblem('short1!', 'a@b.co'));
   assert.equal(Auth.passwordProblem('purple monkey dishwasher', 'a@b.co'), null);
   assert.ok(Auth.passwordProblem('aaaaaaaaaaaaaaaaaaa', 'a@b.co'));
-  assert.ok(Auth.passwordProblem('sam.harrington@x.io', 'Sam.Harrington@x.io'));
+  assert.ok(Auth.passwordProblem('jane.doe@x.io', 'Jane.Doe@x.io'));
 });
 test('five wrong tries locks sign-in for a minute', () => {
   let r = { fails: 0, lockUntil: 0 };

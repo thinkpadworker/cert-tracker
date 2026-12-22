@@ -2,7 +2,9 @@
 
 A mobile-first web app that tracks how close I am to earning my IT and software certifications.
 
-**Live demo:** https://YOUR-USERNAME.github.io/cert-tracker/?demo=1
+Built by **Sam Harrington**.
+
+**Live demo:** https://thinkpadworker.github.io/cert-tracker/?demo=1
 
 ## Features
 - **Certs:** 32 certifications (12 of them free) with price, estimated study hours, 1-5 star difficulty, filters, official links and a readiness score
@@ -28,8 +30,7 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies. Data stays in
 1. Create a new **public** repository named `cert-tracker`.
 2. Upload everything in this folder (on github.com: **Add file > Upload files**, drag in the files and folders).
 3. Go to **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`. Save.
-4. After a minute or two the site is at `https://YOUR-USERNAME.github.io/cert-tracker/`.
-5. Replace `YOUR-USERNAME` in the demo link above.
+4. After a minute or two the site is at `https://thinkpadworker.github.io/cert-tracker/`.
 
 `?demo=1` shows sample progress without signing in, and is stored separately from your real data.
 
